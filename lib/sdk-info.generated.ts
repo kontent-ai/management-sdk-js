@@ -2,6 +2,6 @@
 import { ISDKInfo } from '@kontent-ai/core-sdk';
 export const sdkInfo: ISDKInfo = {
     host: 'npmjs.com',
-    version: '8.5.7',
+    version: '8.5.8',
     name: '@kontent-ai/management-sdk'
 };
