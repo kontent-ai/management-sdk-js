@@ -1,0 +1,15 @@
+{
+  "id": "a7d24131-b0c5-4dda-ad78-c0b409951493",
+  "name": "Renamed project",
+  "is_active": true,
+  "datacenter": {
+    "id": "ca-01"
+  },
+  "environments": [
+    {
+      "id": "c9bad3b5-2b91-4df9-9d4a-53d0bf14343b",
+      "name": "Production",
+      "is_production": true
+    }
+  ]
+}

@@ -9,6 +9,7 @@ import {
     PreviewModels,
     ProjectUserModels,
     SpaceModels,
+    SubscriptionModels,
     WebSpotlightModels
 } from '../models';
 
@@ -70,7 +71,6 @@ import {
     ModifyContentTypeQuery,
     ModifyContentTypeSnippetQuery,
     ModifyLanguageQuery,
-    EnvironmentIdentifierQuery,
     EnvironmentInformationQuery,
     PublishLanguageVariantQuery,
     TaxonomyIdentifierQuery,
@@ -104,6 +104,14 @@ import {
     UploadAssetFromUrlQuery,
     ListSubscriptionProjectsQuery,
     ViewSubscriptionProjectQuery,
+    AddSubscriptionProjectQuery,
+    UpdateSubscriptionProjectQuery,
+    DeleteSubscriptionProjectQuery,
+    ArchiveSubscriptionProjectQuery,
+    RestoreSubscriptionProjectQuery,
+    ProjectIdentifierQuery,
+    SubscriptionProjectIdentifierQuery,
+    ListSubscriptionDatacentersQuery,
     ListSubscriptionUsersQuery,
     UserIdentifierQuery,
     ViewSubscriptionUserQuery,
@@ -1103,11 +1111,65 @@ export class ManagementClient implements IManagementClient<CancelToken> {
         return new ListSubscriptionUsersQuery(this.config, this.queryService);
     }
 
-    viewSubscriptionProject(): EnvironmentIdentifierQuery<ViewSubscriptionProjectQuery> {
-        return new EnvironmentIdentifierQuery<ViewSubscriptionProjectQuery>(
+    listSubscriptionDatacenters(): ListSubscriptionDatacentersQuery {
+        return new ListSubscriptionDatacentersQuery(this.config, this.queryService);
+    }
+
+    viewSubscriptionProject(): SubscriptionProjectIdentifierQuery<ViewSubscriptionProjectQuery> {
+        return new SubscriptionProjectIdentifierQuery<ViewSubscriptionProjectQuery>(
             this.config,
             this.queryService,
             (config, queryService, identifier) => new ViewSubscriptionProjectQuery(config, queryService, identifier)
+        );
+    }
+
+    addSubscriptionProject(): DataQuery<AddSubscriptionProjectQuery, SubscriptionModels.IAddSubscriptionProjectData> {
+        return new DataQuery<AddSubscriptionProjectQuery, SubscriptionModels.IAddSubscriptionProjectData>(
+            this.config,
+            this.queryService,
+            (config, queryService, data) => new AddSubscriptionProjectQuery(config, queryService, data)
+        );
+    }
+
+    updateSubscriptionProject(): ProjectIdentifierQuery<
+        DataQuery<UpdateSubscriptionProjectQuery, SubscriptionModels.IUpdateSubscriptionProjectData>
+    > {
+        return new ProjectIdentifierQuery<
+            DataQuery<UpdateSubscriptionProjectQuery, SubscriptionModels.IUpdateSubscriptionProjectData>
+        >(
+            this.config,
+            this.queryService,
+            (config, queryService, identifier) =>
+                new DataQuery<UpdateSubscriptionProjectQuery, SubscriptionModels.IUpdateSubscriptionProjectData>(
+                    config,
+                    queryService,
+                    (nConfig, nQueryService, data) =>
+                        new UpdateSubscriptionProjectQuery(nConfig, nQueryService, identifier, data)
+                )
+        );
+    }
+
+    deleteSubscriptionProject(): ProjectIdentifierQuery<DeleteSubscriptionProjectQuery> {
+        return new ProjectIdentifierQuery<DeleteSubscriptionProjectQuery>(
+            this.config,
+            this.queryService,
+            (config, queryService, identifier) => new DeleteSubscriptionProjectQuery(config, queryService, identifier)
+        );
+    }
+
+    archiveSubscriptionProject(): ProjectIdentifierQuery<ArchiveSubscriptionProjectQuery> {
+        return new ProjectIdentifierQuery<ArchiveSubscriptionProjectQuery>(
+            this.config,
+            this.queryService,
+            (config, queryService, identifier) => new ArchiveSubscriptionProjectQuery(config, queryService, identifier)
+        );
+    }
+
+    restoreSubscriptionProject(): ProjectIdentifierQuery<RestoreSubscriptionProjectQuery> {
+        return new ProjectIdentifierQuery<RestoreSubscriptionProjectQuery>(
+            this.config,
+            this.queryService,
+            (config, queryService, identifier) => new RestoreSubscriptionProjectQuery(config, queryService, identifier)
         );
     }
 

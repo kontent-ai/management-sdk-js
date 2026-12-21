@@ -370,8 +370,32 @@ export class ContentManagementApiEndpoints {
         return `${this.getSubscriptionPath()}/users`;
     }
 
-    viewSubscriptionProject(identifier: Identifiers.EnvironmentIdentifier): string {
+    listSubscriptionDatacenters(): string {
+        return `${this.getSubscriptionPath()}/datacenters`;
+    }
+
+    viewSubscriptionProject(identifier: Identifiers.ProjectIdentifier | Identifiers.EnvironmentIdentifier): string {
         return `${this.getSubscriptionPath()}/projects/${identifier.getParamValue()}`;
+    }
+
+    addSubscriptionProject(): string {
+        return `${this.getSubscriptionPath()}/projects`;
+    }
+
+    updateSubscriptionProject(identifier: Identifiers.ProjectIdentifier): string {
+        return `${this.getSubscriptionPath()}/projects/${identifier.getParamValue()}`;
+    }
+
+    deleteSubscriptionProject(identifier: Identifiers.ProjectIdentifier): string {
+        return `${this.getSubscriptionPath()}/projects/${identifier.getParamValue()}`;
+    }
+
+    archiveSubscriptionProject(identifier: Identifiers.ProjectIdentifier): string {
+        return `${this.getSubscriptionPath()}/projects/${identifier.getParamValue()}/archive`;
+    }
+
+    restoreSubscriptionProject(identifier: Identifiers.ProjectIdentifier): string {
+        return `${this.getSubscriptionPath()}/projects/${identifier.getParamValue()}/restore`;
     }
 
     viewSubscriptionUser(identifier: Identifiers.UserIdentifier): string {

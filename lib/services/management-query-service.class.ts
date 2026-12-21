@@ -64,7 +64,8 @@ import {
     PreviewModels,
     WebSpotlightModels,
     CustomAppModels,
-    LanguageVariantModels
+    LanguageVariantModels,
+    SubscriptionModels
 } from '../models';
 import {
     AssetFolderResponses,
@@ -608,6 +609,19 @@ export class ManagementQueryService extends BaseManagementQueryService<any> {
         );
     }
 
+    async listSubscriptionDatacentersAsync(
+        url: string,
+        config: IContentManagementQueryConfig
+    ): Promise<SubscriptionResponses.SubscriptionDatacentersListResponse> {
+        return subscriptionMapper.mapSubscriptionDatacentersListResponse(
+            await this.getResponseAsync<SubscriptionContracts.IListSubscriptionDatacentersResponseContract>(
+                url,
+                {},
+                config
+            )
+        );
+    }
+
     async viewSubscriptionProjectAsync(
         url: string,
         config: IContentManagementQueryConfig
@@ -642,6 +656,47 @@ export class ManagementQueryService extends BaseManagementQueryService<any> {
         return contentItemsMapper.mapEmptyResponse(
             await this.putResponseAsync<ContentItemContracts.IDeleteContentItemResponseContract>(url, {}, {}, config)
         );
+    }
+
+    async addSubscriptionProjectAsync(
+        url: string,
+        config: IContentManagementQueryConfig,
+        data: SubscriptionModels.IAddSubscriptionProjectData
+    ): Promise<SubscriptionResponses.AddSubscriptionProjectResponse> {
+        return subscriptionMapper.mapAddSubscriptionProjectResponse(
+            await this.postResponseAsync<SubscriptionContracts.ISubscriptionProjectContract>(url, data, {}, config)
+        );
+    }
+
+    async updateSubscriptionProjectAsync(
+        url: string,
+        config: IContentManagementQueryConfig,
+        data: SubscriptionModels.IUpdateSubscriptionProjectData
+    ): Promise<SubscriptionResponses.UpdateSubscriptionProjectResponse> {
+        return subscriptionMapper.mapUpdateSubscriptionProjectResponse(
+            await this.putResponseAsync<SubscriptionContracts.ISubscriptionProjectContract>(url, data, {}, config)
+        );
+    }
+
+    async deleteSubscriptionProjectAsync(
+        url: string,
+        config: IContentManagementQueryConfig
+    ): Promise<BaseResponses.EmptyContentManagementResponse> {
+        return subscriptionMapper.mapEmptyResponse(await this.deleteResponseAsync<void>(url, {}, config));
+    }
+
+    async archiveSubscriptionProjectAsync(
+        url: string,
+        config: IContentManagementQueryConfig
+    ): Promise<BaseResponses.EmptyContentManagementResponse> {
+        return subscriptionMapper.mapEmptyResponse(await this.putResponseAsync<void>(url, {}, {}, config));
+    }
+
+    async restoreSubscriptionProjectAsync(
+        url: string,
+        config: IContentManagementQueryConfig
+    ): Promise<BaseResponses.EmptyContentManagementResponse> {
+        return subscriptionMapper.mapEmptyResponse(await this.putResponseAsync<void>(url, {}, {}, config));
     }
 
     async uploadAssetFromUrlAsync(

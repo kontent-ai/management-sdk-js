@@ -46,16 +46,29 @@ export const getTestClientWithBaseKontentError: (errorJson: any) => ManagementCl
         })
     });
 
-export const getTestClientWithJson: (json: any) => ManagementClient = (json: any) =>
-    createManagementClient({
-        environmentId: testEnvironmentId,
-        subscriptionId: testSubscriptionId,
-        apiKey: testApiKey,
-        httpService: new TestHttpService({
-            response: getResponseFromJson(json),
-            error: undefined
-        })
+/**
+ * Returns the test client together with its `TestHttpService`, so that specs can spy on it and verify the
+ * HTTP method, url and body of the request the SDK sends.
+ */
+export const getTestClientWithHttpService = (json: any): { client: ManagementClient; httpService: TestHttpService } => {
+    const httpService = new TestHttpService({
+        response: getResponseFromJson(json),
+        error: undefined
     });
+
+    return {
+        client: createManagementClient({
+            environmentId: testEnvironmentId,
+            subscriptionId: testSubscriptionId,
+            apiKey: testApiKey,
+            httpService: httpService
+        }),
+        httpService: httpService
+    };
+};
+
+export const getTestClientWithJson: (json: any) => ManagementClient = (json: any) =>
+    getTestClientWithHttpService(json).client;
 
 function getResponseFromJson(json: any): IResponse<any> {
     return {

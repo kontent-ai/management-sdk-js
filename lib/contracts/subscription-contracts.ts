@@ -4,12 +4,18 @@ export namespace SubscriptionContracts {
     export interface ISubscriptionProjectEnvironmentContract {
         id: string;
         name: string;
+        is_production: boolean;
+    }
+
+    export interface ISubscriptionDatacenterReferenceContract {
+        id: string;
     }
 
     export interface ISubscriptionProjectContract {
         id: string;
         is_active: boolean;
         name: string;
+        datacenter: ISubscriptionDatacenterReferenceContract;
         environments: ISubscriptionProjectEnvironmentContract[];
     }
 
@@ -17,6 +23,13 @@ export namespace SubscriptionContracts {
         pagination: SharedContracts.IPaginationModelContract;
         projects: ISubscriptionProjectContract[];
     }
+
+    export interface ISubscriptionDatacenterContract {
+        id: string;
+        name: string;
+    }
+
+    export type IListSubscriptionDatacentersResponseContract = ISubscriptionDatacenterContract[];
 
     export interface IListSubscriptionUsersResponseContract {
         pagination: SharedContracts.IPaginationModelContract;

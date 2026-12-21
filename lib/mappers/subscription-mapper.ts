@@ -42,10 +42,42 @@ export class SubscriptionMapper extends BaseMapper {
         );
     }
 
+    mapSubscriptionDatacentersListResponse(
+        response: IResponse<SubscriptionContracts.IListSubscriptionDatacentersResponseContract>
+    ): SubscriptionResponses.SubscriptionDatacentersListResponse {
+        const datacenters = response.data.map((m) => this.mapSubscriptionDatacenter(m));
+
+        return new SubscriptionResponses.SubscriptionDatacentersListResponse(
+            super.mapResponseDebug(response),
+            response.data,
+            datacenters
+        );
+    }
+
     mapViewSubscriptionProjectResponse(
         response: IResponse<SubscriptionContracts.ISubscriptionProjectContract>
     ): SubscriptionResponses.ViewSubscriptionProjectResponse {
         return new SubscriptionResponses.ViewSubscriptionProjectResponse(
+            super.mapResponseDebug(response),
+            response.data,
+            this.mapSubscriptionProject(response.data)
+        );
+    }
+
+    mapAddSubscriptionProjectResponse(
+        response: IResponse<SubscriptionContracts.ISubscriptionProjectContract>
+    ): SubscriptionResponses.AddSubscriptionProjectResponse {
+        return new SubscriptionResponses.AddSubscriptionProjectResponse(
+            super.mapResponseDebug(response),
+            response.data,
+            this.mapSubscriptionProject(response.data)
+        );
+    }
+
+    mapUpdateSubscriptionProjectResponse(
+        response: IResponse<SubscriptionContracts.ISubscriptionProjectContract>
+    ): SubscriptionResponses.UpdateSubscriptionProjectResponse {
+        return new SubscriptionResponses.UpdateSubscriptionProjectResponse(
             super.mapResponseDebug(response),
             response.data,
             this.mapSubscriptionProject(response.data)
@@ -66,9 +98,28 @@ export class SubscriptionMapper extends BaseMapper {
         raw: SubscriptionContracts.ISubscriptionProjectContract
     ): SubscriptionModels.SubscriptionProject {
         return new SubscriptionModels.SubscriptionProject({
-            environments: raw.environments,
+            environments: raw.environments.map((rawEnvironment) => {
+                const environment: SubscriptionModels.ISubscriptionEnvironment = {
+                    id: rawEnvironment.id,
+                    name: rawEnvironment.name,
+                    isProduction: rawEnvironment.is_production
+                };
+
+                return environment;
+            }),
             id: raw.id,
             isActive: raw.is_active,
+            name: raw.name,
+            datacenter: { id: raw.datacenter.id },
+            _raw: raw
+        });
+    }
+
+    mapSubscriptionDatacenter(
+        raw: SubscriptionContracts.ISubscriptionDatacenterContract
+    ): SubscriptionModels.SubscriptionDatacenter {
+        return new SubscriptionModels.SubscriptionDatacenter({
+            id: raw.id,
             name: raw.name,
             _raw: raw
         });

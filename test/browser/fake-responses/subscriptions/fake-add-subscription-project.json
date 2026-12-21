@@ -1,0 +1,15 @@
+{
+  "id": "5c1e9a3f-6b2d-4f7e-8a1c-9d0e2f3a4b5c",
+  "name": "New project",
+  "is_active": true,
+  "datacenter": {
+    "id": "au-01"
+  },
+  "environments": [
+    {
+      "id": "8b7a6c5d-4e3f-4a2b-9c1d-0e9f8a7b6c5d",
+      "name": "Production",
+      "is_production": true
+    }
+  ]
+}
