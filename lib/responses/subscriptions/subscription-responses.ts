@@ -44,6 +44,45 @@ export namespace SubscriptionResponses {
         }
     }
 
+    export class AddSubscriptionProjectResponse extends BaseResponses.BaseContentManagementResponse<
+        SubscriptionContracts.ISubscriptionProjectContract,
+        SubscriptionModels.SubscriptionProject
+    > {
+        constructor(
+            debug: BaseResponses.IContentManagementResponseDebug,
+            rawData: SubscriptionContracts.ISubscriptionProjectContract,
+            data: SubscriptionModels.SubscriptionProject
+        ) {
+            super(debug, rawData, data);
+        }
+    }
+
+    export class UpdateSubscriptionProjectResponse extends BaseResponses.BaseContentManagementResponse<
+        SubscriptionContracts.ISubscriptionProjectContract,
+        SubscriptionModels.SubscriptionProject
+    > {
+        constructor(
+            debug: BaseResponses.IContentManagementResponseDebug,
+            rawData: SubscriptionContracts.ISubscriptionProjectContract,
+            data: SubscriptionModels.SubscriptionProject
+        ) {
+            super(debug, rawData, data);
+        }
+    }
+
+    export class SubscriptionDatacentersListResponse extends BaseResponses.BaseContentManagementResponse<
+        SubscriptionContracts.IListSubscriptionDatacentersResponseContract,
+        SubscriptionModels.SubscriptionDatacenter[]
+    > {
+        constructor(
+            debug: BaseResponses.IContentManagementResponseDebug,
+            rawData: SubscriptionContracts.IListSubscriptionDatacentersResponseContract,
+            data: SubscriptionModels.SubscriptionDatacenter[]
+        ) {
+            super(debug, rawData, data);
+        }
+    }
+
     export class SubscriptionUsersListResponse extends BaseResponses.BaseContentManagementListResponse<
         SubscriptionContracts.IListSubscriptionUsersResponseContract,
         SubscriptionModels.SubscriptionUser

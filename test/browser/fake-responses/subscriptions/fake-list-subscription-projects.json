@@ -4,14 +4,34 @@
         "id": "a7d24131-b0c5-4dda-ad78-c0b409951493",
         "name": "Sample project",
         "is_active": true,
+        "datacenter": {
+          "id": "eu-01"
+        },
         "environments": [
           {
             "id": "c9bad3b5-2b91-4df9-9d4a-53d0bf14343b",
-            "name": "Production"
+            "name": "Production",
+            "is_production": true
           },
           {
             "id": "fcd4e8cb-4577-4bd0-9104-07538b64eef7",
-            "name": "Dev"
+            "name": "Dev",
+            "is_production": false
+          }
+        ]
+      },
+      {
+        "id": "2d4b1c5e-8f3a-4e6b-9c7d-1a2b3c4d5e6f",
+        "name": "Archived project",
+        "is_active": false,
+        "datacenter": {
+          "id": "us-01"
+        },
+        "environments": [
+          {
+            "id": "7e8f9a0b-1c2d-4e3f-8a9b-0c1d2e3f4a5b",
+            "name": "Production",
+            "is_production": true
           }
         ]
       }

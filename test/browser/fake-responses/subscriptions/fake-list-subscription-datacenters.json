@@ -1,0 +1,18 @@
+[
+  {
+    "id": "us-01",
+    "name": "East US"
+  },
+  {
+    "id": "eu-01",
+    "name": "Netherlands"
+  },
+  {
+    "id": "au-01",
+    "name": "Australia"
+  },
+  {
+    "id": "ca-01",
+    "name": "Canada"
+  }
+]

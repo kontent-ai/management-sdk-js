@@ -16,6 +16,7 @@ import {
     PreviewModels,
     ProjectUserModels,
     SpaceModels,
+    SubscriptionModels,
     TaxonomyModels,
     WebhookModels,
     WebSpotlightModels,
@@ -105,7 +106,14 @@ import {
     UploadAssetFromUrlQuery,
     ListSubscriptionProjectsQuery,
     ViewSubscriptionProjectQuery,
+    AddSubscriptionProjectQuery,
+    UpdateSubscriptionProjectQuery,
+    DeleteSubscriptionProjectQuery,
+    ArchiveSubscriptionProjectQuery,
+    RestoreSubscriptionProjectQuery,
+    ProjectIdentifierQuery,
     SubscriptionProjectIdentifierQuery,
+    ListSubscriptionDatacentersQuery,
     ListSubscriptionUsersQuery,
     UserIdentifierQuery,
     ActivateUserInAllProjectsQuery,
@@ -600,9 +608,41 @@ export interface IManagementClient<TCancelToken> {
     viewSubscriptionProject(): SubscriptionProjectIdentifierQuery<ViewSubscriptionProjectQuery>;
 
     /**
+     * Creates a new project in subscription
+     */
+    addSubscriptionProject(): DataQuery<AddSubscriptionProjectQuery, SubscriptionModels.IAddSubscriptionProjectData>;
+
+    /**
+     * Renames subscription project
+     */
+    updateSubscriptionProject(): ProjectIdentifierQuery<
+        DataQuery<UpdateSubscriptionProjectQuery, SubscriptionModels.IUpdateSubscriptionProjectData>
+    >;
+
+    /**
+     * Deletes subscription project
+     */
+    deleteSubscriptionProject(): ProjectIdentifierQuery<DeleteSubscriptionProjectQuery>;
+
+    /**
+     * Archives subscription project
+     */
+    archiveSubscriptionProject(): ProjectIdentifierQuery<ArchiveSubscriptionProjectQuery>;
+
+    /**
+     * Restores archived subscription project
+     */
+    restoreSubscriptionProject(): ProjectIdentifierQuery<RestoreSubscriptionProjectQuery>;
+
+    /**
      * View subscription users
      */
     listSubscriptionUsers(): ListSubscriptionUsersQuery;
+
+    /**
+     * Lists the datacenters where projects can be created in the subscription
+     */
+    listSubscriptionDatacenters(): ListSubscriptionDatacentersQuery;
 
     /**
      * View subscription user

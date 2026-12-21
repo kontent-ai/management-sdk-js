@@ -59,7 +59,19 @@ describe('View subscription project ', () => {
 
         expect(item.id).toEqual(originalItem.id);
         expect(item.isActive).toEqual(originalItem.is_active);
-        expect(item.environments).toEqual(originalItem.environments);
         expect(item.name).toEqual(originalItem.name);
+        expect(item.datacenter).toEqual(originalItem.datacenter);
+        expect(item.environments.length).toEqual(originalItem.environments.length);
+
+        item.environments.forEach((environment) => {
+            const originalEnvironment = originalItem.environments.find((s) => s.id === environment.id);
+
+            if (!originalEnvironment) {
+                throw Error(`Environment with id '${environment.id}' was not found in fake response`);
+            }
+
+            expect(environment.name).toEqual(originalEnvironment.name);
+            expect(environment.isProduction).toEqual(originalEnvironment.is_production);
+        });
     });
 });
