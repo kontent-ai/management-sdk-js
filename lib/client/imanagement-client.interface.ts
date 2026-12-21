@@ -77,7 +77,6 @@ import {
     ModifyTaxonomyQuery,
     PatchQuery,
     PostQuery,
-    EnvironmentIdentifierQuery,
     EnvironmentInformationQuery,
     PublishLanguageVariantQuery,
     PutQuery,
@@ -106,6 +105,7 @@ import {
     UploadAssetFromUrlQuery,
     ListSubscriptionProjectsQuery,
     ViewSubscriptionProjectQuery,
+    SubscriptionProjectIdentifierQuery,
     ListSubscriptionUsersQuery,
     UserIdentifierQuery,
     ActivateUserInAllProjectsQuery,
@@ -595,9 +595,9 @@ export interface IManagementClient<TCancelToken> {
     listSubscriptionProjects(): ListSubscriptionProjectsQuery;
 
     /**
-     * View subscription project
+     * View subscription project. Identify the project with `byProjectId()`; `environmentId()` is deprecated.
      */
-    viewSubscriptionProject(): EnvironmentIdentifierQuery<ViewSubscriptionProjectQuery>;
+    viewSubscriptionProject(): SubscriptionProjectIdentifierQuery<ViewSubscriptionProjectQuery>;
 
     /**
      * View subscription users

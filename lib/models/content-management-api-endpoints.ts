@@ -370,7 +370,7 @@ export class ContentManagementApiEndpoints {
         return `${this.getSubscriptionPath()}/users`;
     }
 
-    viewSubscriptionProject(identifier: Identifiers.EnvironmentIdentifier): string {
+    viewSubscriptionProject(identifier: Identifiers.ProjectIdentifier | Identifiers.EnvironmentIdentifier): string {
         return `${this.getSubscriptionPath()}/projects/${identifier.getParamValue()}`;
     }
 

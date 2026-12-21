@@ -74,6 +74,10 @@ export namespace Identifiers {
         Codename = 'codename'
     }
 
+    export enum ProjectIdentifierEnum {
+        Id = 'id'
+    }
+
     export enum SpaceIdentifierEnum {
         InternalId = 'internalId',
         ExternalId = 'externalId',
@@ -289,6 +293,20 @@ export namespace Identifiers {
 
         getParamValue(): string {
             if (this.identifier === EnvironmentIdentifierEnum.Id) {
+                return `${assertValidUrlPathSegment(this.value, 'identifier value')}`;
+            }
+            throw Error(`Unsupported identifier '${this.identifier}'`);
+        }
+    }
+
+    export class ProjectIdentifier {
+        constructor(
+            public identifier: ProjectIdentifierEnum,
+            public value: string
+        ) {}
+
+        getParamValue(): string {
+            if (this.identifier === ProjectIdentifierEnum.Id) {
                 return `${assertValidUrlPathSegment(this.value, 'identifier value')}`;
             }
             throw Error(`Unsupported identifier '${this.identifier}'`);

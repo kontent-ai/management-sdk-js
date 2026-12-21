@@ -70,7 +70,6 @@ import {
     ModifyContentTypeQuery,
     ModifyContentTypeSnippetQuery,
     ModifyLanguageQuery,
-    EnvironmentIdentifierQuery,
     EnvironmentInformationQuery,
     PublishLanguageVariantQuery,
     TaxonomyIdentifierQuery,
@@ -104,6 +103,7 @@ import {
     UploadAssetFromUrlQuery,
     ListSubscriptionProjectsQuery,
     ViewSubscriptionProjectQuery,
+    SubscriptionProjectIdentifierQuery,
     ListSubscriptionUsersQuery,
     UserIdentifierQuery,
     ViewSubscriptionUserQuery,
@@ -1103,8 +1103,8 @@ export class ManagementClient implements IManagementClient<CancelToken> {
         return new ListSubscriptionUsersQuery(this.config, this.queryService);
     }
 
-    viewSubscriptionProject(): EnvironmentIdentifierQuery<ViewSubscriptionProjectQuery> {
-        return new EnvironmentIdentifierQuery<ViewSubscriptionProjectQuery>(
+    viewSubscriptionProject(): SubscriptionProjectIdentifierQuery<ViewSubscriptionProjectQuery> {
+        return new SubscriptionProjectIdentifierQuery<ViewSubscriptionProjectQuery>(
             this.config,
             this.queryService,
             (config, queryService, identifier) => new ViewSubscriptionProjectQuery(config, queryService, identifier)
